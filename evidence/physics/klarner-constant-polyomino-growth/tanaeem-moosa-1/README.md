@@ -14,7 +14,7 @@ The lower endpoint is the published [Barequet, Rote and Shalah bound](https://pa
    In PR `#324820`, the top bottleneck ratios were concentrated at `i = 2` (`(3, 2, 0)` at `1.106854` and `(2, 2, 0)` at `1.106846`), while `(3, 1, 0)` sat `1.03e-4` lower. Applying the exact invariant rescalings
    `pr[1] *= 10002/10000`, `pr[6] /= 10002/10000`,
    `pr[2] *= 100025/100000`, `pr[8] /= 100025/100000`
-   (before computing `c1 = pr[7]/pr[1]` and `c2 = pr[7]/pr[2]`) leaves both products `pr[1]*pr[6]` and `pr[2]*pr[8]` identical in `compute(graph())` while equalizing the binding `i = 1`, `i = 2`, and `l = 1` ratios.
+   (before computing `c1 = pr[7]/pr[1]` and `c2 = pr[7]/pr[2]`) leaves both products `pr[1]*pr[6]` and `pr[2]*pr[8]` identical in `ordinary()` (while `bottom()`, `starts()`, `compile_end_seam0()`, and `compute()` also use `pr[1]`, `pr[2]`, `pr[6]`, `pr[8]`, `c1`, and `c2` individually as free positive rational seam weights propagated consistently across the script), equalizing the binding `i = 1`, `i = 2`, and `l = 1` ratios.
 3. **Re-optimized strip and local exploration constants.**
    - `beta = 0.291072` (from `0.291044`)
    - `Q = 1.106950` (from `1.10687`)
@@ -32,7 +32,7 @@ This inherits the two-regime method of PR `#324820` (`magnusbjorklof`, Apache-2.
    $$(U x)^{2q} s^{2p} (\tau \eta^2)^{2q - p} > y^{2q},$$
    where $x = (1-s)/s$, $y = x + s$, $\alpha = y/\eta^3$.
 2. **Large-perimeter regime ($P > \rho n$).**
-   `compute(graph())` executes the complete width-16 (`D = 15`) strip transfer with exact integer rounding guards to produce upper counts for all `9 × 21` endpoint records. `reflection_gain(14, 70, ...)` computes exact lower bounds on the two-sided connected extensions of height-14 strip pieces over **all** `310,572` layer-0 states (with `exact_dot_vec` chunked into slices of at most `131,072` elements, preserving the exact `uint64` overflow checks on every slice). All `882 = 42 × 21` ratio inequalities satisfy `ratio(l, i, j, gain) <= Q = 1.106950`, along with `(beta/Q)^2 <= (315/2000) * (a*pr[1]*discount^2*min(pr[right]))^2`, `0 < beta <= b`, `e < 1`, `0 < K = Q*B < 1`, and the exact final test
+   `compute(graph())` executes the complete width-16 (`D = 15`) strip transfer with exact integer rounding guards to produce upper counts for all `9 × 21` endpoint records. `reflection_gain(14, 70, ...)` computes exact lower bounds on the two-sided connected extensions of height-14 strip pieces over **all** `310,572` layer-0 states (with `exact_dot_vec` chunked into slices of at most `131,072` elements, executing the matmul in signed `int64` while using `.view(np.uint64).max() < 2**54` to reject negatives and `bits >= 1` to guarantee the signed `int64` dot product stays below `2**63`). All `882 = 42 × 21` ratio inequalities satisfy `ratio(l, i, j, gain) <= Q = 1.106950`, along with `(beta/Q)^2 <= (315/2000) * (a*pr[1]*discount^2*min(pr[right]))^2`, `0 < beta <= b`, `e < 1`, `0 < K = Q*B < 1`, and the exact final test
    $$U^{4 D q} J^{4 q} > K^p,$$
    with $B = \prod h \cdot \prod v$ and $J = \beta B \prod z$.
 
