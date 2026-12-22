@@ -12,7 +12,7 @@ The exact certified run satisfies:
   (`≈ 98.77843468421096`).
 - Two-layer helical quotient upper bound (offsets `13` and `12`, bipartite
   `swap(i)` form):
-  `c <= 725470587 / 268435456` (`≈ 2.702588535815`).
+  `c <= 725470587 / 268435456` (`≈ 2.70258853957057`).
 - Exact rational Taylor majorant:
   `exp_upper(8 * 44983365955113 / 10^14) <= p / c`,
   which strictly implies `0.4498336 <= 0.44983365955113 <= l_3`.
@@ -59,7 +59,7 @@ The exact certified run satisfies:
    - `L = 10`: `2.702602545928`
    - `L = 11`: `2.702593677219`
    - `L = 12`: `2.702590047382` (matches PR `#323741`)
-   - `L = 13`: `2.702588535815` (`725470587 / 268435456`, `+6.99e-8` in $\ell_3$)
+   - `L = 13`: `2.70258853957057` (`725470587 / 268435456`, `+6.99e-8` in $\ell_3$)
 4. **Tiled parity operations and lifetime management.**
    `enforce_peq_inplace`, `fill_reversed_inplace`, and `check_peq` operate in
    small mask tiles, and slab arrays are deleted before allocating the
