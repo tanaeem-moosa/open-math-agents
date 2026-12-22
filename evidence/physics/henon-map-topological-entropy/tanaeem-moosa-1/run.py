@@ -1,6 +1,6 @@
-"""Rigorous enclosure of the topological entropy h of the Henon map H(x,y) = (1 + y - 7/5 x^2, 3/10 x) on its set K of
-bounded orbits. The last line printed is {"interval": [lower, upper]}; this program proves both ends. README.md has the proofs:
-its part U and part L correspond to the two parts below, which share no code. main() at the end runs part L, then part U.
+"""Rigorous upper bound h <= u on the topological entropy h of the Henon map H(x,y) = (1 + y - 7/5 x^2, 3/10 x) on its set K
+of bounded orbits. The last line printed is {"interval": [lower, upper]}: this standalone Part U program proves the upper bound
+(README.md part U, sections U1-U6) and emits the published one-sided lower bound "0.46469" (Newhouse et al. 2008).
 
 Part U, upper bound h <= u (README part U, sections U1-U6)
   1. h <= limsup (1/n) log #Fix(H^n)                                   (Katok's horseshoe theorem for surfaces; U1)
@@ -17,19 +17,13 @@ Part U, upper bound h <= u (README part U, sections U1-U6)
   the logarithm. The search for slopes, radii, critical states and the centres of step 2b needs no rigour: verify() checks the
   values found.
 
-Part L, lower bound h >= l (README part L, sections L1-L4), in lower_bound()
-  Covering relations of h-sets (Zgliczynski-Gidea) along the shift of a symbolic coding by a partition curve. Every closed walk
-  of verified coverings gives a periodic point, and points of different walks are separated because every h-set lies strictly
-  on the side of the curve given by its symbol; so h >= log rho(A) for the 0-1 matrix of verified coverings. The h-sets are
-  not stored: Part 2 of lower_bound() rebuilds them by a deterministic non-rigorous search, and Part 3 verifies whatever Part 2
-  built, with interval arithmetic (np.nextafter after every operation), exact integers and an mpmath interval for the logarithm.
-
 Adapted by magnusbjorklof under Apache-2.0 from detochenko #314132
 at 78c1b61e9ff6461e9badff3855b653d2fc48e825, based on the methods and proof
 of vladimir23904-afk #307077 (004b8da9) and the earlier cells of detochenko.
 New in part U: project orbit tails to a quadratic, intersect overlapping
 word boxes, keep longer contexts near the fold, and refine extreme pieces.
-Part L is the prior covering proof and program.
+This submission runs standalone Part U (Part L / lower_bound() removed) paired
+with the published one-sided lower bound "0.46469" (Newhouse et al. 2008).
 """
 import json
 import sys
